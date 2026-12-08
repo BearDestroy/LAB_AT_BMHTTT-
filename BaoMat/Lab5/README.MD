@@ -9,10 +9,10 @@
 
 ## 2. Các việc đã làm và kết quả
 
-- **Chuẩn bị project & SQL Server:** Tạo project Maven `LAB5_HamBam` cùng các lớp dùng chung (`HashUtil`, `FileTextIO`, `DbConfig`, `HistoryDao`), dựng CSDL `LAB5_HamBam`, kết nối SQL Server qua `frm_KetNoiSQL` và xem lịch sử trên `frm_LichSu`. → **PASS**
-- **Bài 5.1 - Hàm băm MD5:** Viết `MD5Util` và form `frm_MD5`; thử băm chuỗi `"abc"` ra 32 ký tự hex `900150983cd24fb0d6963f7d28e17f72` và lưu lịch sử về SQL Server. → **PASS**
-- **Bài 5.2 - Các hàm băm SHA:** Cài đặt `SHAUtil` với form `frm_SHA` để băm văn bản theo SHA-1, SHA-256, SHA-512 và ghi kết quả vào lịch sử. → **PASS**
-- **Bài 5.3 - Kiểm tra tính toàn vẹn tệp tin:** Dùng `FileHashUtil` và `frm_FileHash` tính SHA-256 của tệp, xuất tệp `.sha256` đi kèm; kiểm tra tệp nguyên vẹn ra `MATCH`, sửa một ký tự trong tệp rồi kiểm tra lại ra `MISMATCH`. → **PASS**
-- **Bài 5.4 - Tạo chứng chỉ X.509 (SHA-256 và RSA):** Sinh cặp khóa RSA 2048-bit và chứng chỉ tự ký `SHA256withRSA` qua `SSLUtil` (BouncyCastle `bcprov`, `bcpkix`) trên `frm_SSL`, xuất định dạng PEM kèm SHA-256 fingerprint và lưu thông tin chứng chỉ vào SQL Server. → **PASS**
-- **Bài 5.5 - Băm mật khẩu bằng BCrypt:** Làm `BCryptUtil`, `UserDao` và `frm_BCrypt` dùng `jBCrypt` (cost 12); mỗi lần băm tạo salt ngẫu nhiên khác nhau, kiểm tra đúng/sai mật khẩu và đăng ký, đăng nhập vào bảng `dbo.PasswordUsers`. → **PASS**
-- **Phần 3 - Menu chính & Lịch sử SQL Server:** Chạy `frm_Menu` mở các form bài tập, ghi và đọc lại lịch sử băm trên SQL Server. → **PASS**
+- **Chuẩn bị project và SQL Server:** Tạo project Maven LAB5_HamBam, viết các lớp dùng chung và dựng CSDL LAB5_HamBam. Kết nối SQL Server trên frm_KetNoiSQL và xem lịch sử trên frm_LichSu thành công. → **PASS**
+- **Bài 5.1 - MD5:** Tạo lớp MD5Util và form frm_MD5. Băm thử chuỗi "abc" ra 900150983cd24fb0d6963f7d28e17f72 và lưu vào lịch sử SQL Server thành công. → **PASS**
+- **Bài 5.2 - SHA:** Làm lớp SHAUtil và form frm_SHA. Băm văn bản với SHA-1, SHA-256, SHA-512 và ghi lịch sử bình thường. → **PASS**
+- **Bài 5.3 - Kiểm tra toàn vẹn tệp:** Viết FileHashUtil và form frm_FileHash. Tính SHA-256 của tệp rồi lưu tệp .sha256, kiểm tra tệp gốc ra MATCH, sửa 1 ký tự trong tệp kiểm tra lại ra MISMATCH. → **PASS**
+- **Bài 5.4 - Chứng chỉ X.509:** Viết SSLUtil và form frm_SSL dùng thư viện BouncyCastle. Tạo cặp khóa RSA 2048 bit và chứng chỉ tự ký SHA256withRSA, xuất PEM, hiện SHA-256 fingerprint và lưu thông tin chứng chỉ vào SQL Server. → **PASS**
+- **Bài 5.5 - BCrypt:** Tạo BCryptUtil, UserDao và form frm_BCrypt. Băm cùng một mật khẩu cho ra các chuỗi khác nhau do có salt ngẫu nhiên, kiểm tra đúng sai mật khẩu và đăng ký, đăng nhập vào bảng PasswordUsers thành công. → **PASS**
+- **Menu chính và lịch sử SQL Server:** Chạy frm_Menu mở được các form bài tập và xem lại lịch sử băm trên SQL Server. → **PASS**
